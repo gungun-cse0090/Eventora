@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventora | Campus Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="logo">Eventora<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#my-events">My Events</a>
+    </nav>
+
+    <a href="#events" class="nav-btn">Explore Events</a>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR CAMPUS. YOUR COMMUNITY.</p>
+
+        <h1>
+            Make your campus<br>
+            <span>more memorable.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover college events, explore student clubs and
+            be part of experiences that make university life exciting.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#events" class="primary-btn">Explore Events</a>
+            <a href="#clubs" class="secondary-btn">Discover Clubs</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card card-one">
+            <span>✦</span>
+            <p>Ideas</p>
+        </div>
+
+        <div class="visual-card card-two">
+            <span>♫</span>
+            <p>Culture</p>
+        </div>
+
+        <div class="visual-card card-three">
+            <span>⚡</span>
+            <p>Innovation</p>
+        </div>
+
+        <div class="visual-circle">
+            <div class="circle-inner">
+                <span>EVENT</span>
+                <strong>ORA</strong>
+                <small>LIVE YOUR CAMPUS</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- EVENTS SECTION -->
+<section class="events-section" id="events">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">WHAT'S HAPPENING</p>
+            <h2>Upcoming events</h2>
+        </div>
+
+        <p class="section-note">
+            Find your next campus experience.
+        </p>
+    </div>
+
+    <div class="filter-bar">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search events or venues..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Sports">Sports</option>
+        </select>
+    </div>
+
+    <div class="event-grid" id="eventGrid">
+        <p class="loading">Loading events...</p>
+    </div>
+</section>
+
+
+<!-- MY EVENTS SECTION -->
+<section class="my-events-section" id="my-events">
+    <p class="tagline">YOUR ACTIVITY</p>
+    <h2>My registrations</h2>
+
+    <div class="student-search">
+        <input
+            type="text"
+            id="studentIdInput"
+            placeholder="Enter your student ID"
+        >
+
+        <button id="loadRegistrations" class="primary-btn">
+            View My Events
+        </button>
+    </div>
+
+    <div id="registrationGrid" class="registration-grid">
+        <p class="section-note">
+            Enter your student ID to view your registrations.
+        </p>
+    </div>
+</section>
+
+
+<!-- CLUBS SECTION -->
+<section class="clubs-section" id="clubs">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">FIND YOUR PEOPLE</p>
+            <h2>Campus clubs</h2>
+        </div>
+
+        <p class="section-note">
+            Discover your interests and join your community.
+        </p>
+    </div>
+
+    <!-- Clubs will be loaded from MongoDB -->
+    <div class="club-grid" id="clubGrid">
+
+        <p class="loading">Loading campus clubs...</p>
+
+    </div>
+
+    <p id="clubMessage" class="club-message" aria-live="polite"></p>
+
+</section>
+
+
+<!-- CLUB REGISTRATION MODAL -->
+<div class="club-modal" id="clubModal" aria-hidden="true">
+
+    <div class="club-modal-content">
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeClubModal"
+            aria-label="Close registration form"
+        >
+            &times;
+        </button>
+
+        <p class="tagline">BECOME A MEMBER</p>
+
+        <h2>Join <span id="selectedClubName">Club</span></h2>
+
+        <p class="modal-description">
+            Fill in your details to complete your club registration.
+        </p>
+
+        <form id="clubRegistrationForm">
+
+            <input
+                type="hidden"
+                id="selectedClubId"
+                name="club_id"
+            >
+
+            <label for="clubStudentName">Full Name</label>
+
+            <input
+                type="text"
+                id="clubStudentName"
+                name="student_name"
+                placeholder="Enter your full name"
+                maxlength="80"
+                required
+            >
+
+            <label for="clubStudentId">Student ID / Roll Number</label>
+
+            <input
+                type="text"
+                id="clubStudentId"
+                name="student_id"
+                placeholder="Enter your student ID"
+                maxlength="40"
+                required
+            >
+
+            <label for="clubEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="clubEmail"
+                name="email"
+                placeholder="Enter your email address"
+                maxlength="120"
+                required
+            >
+
+            <label for="clubCourse">Course</label>
+
+            <input
+                type="text"
+                id="clubCourse"
+                name="course"
+                placeholder="Example: B.Tech CSE"
+                maxlength="80"
+                required
+            >
+
+            <label for="clubYear">Academic Year</label>
+
+            <select id="clubYear" name="year" required>
+                <option value="">Select your year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+
+            <button
+                type="submit"
+                class="primary-btn"
+                id="clubSubmitButton"
+            >
+                Complete Registration
+            </button>
+
+            <p id="clubFormMessage" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN EVENT SECTION -->
+<section class="admin-section" id="admin">
+
+    <p class="tagline">EVENT MANAGEMENT</p>
+
+    <h2>Add a campus event</h2>
+
+    <form id="eventForm" class="admin-form">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Event title"
+            required
+        >
+
+        <select name="category" required>
+            <option value="">Select category</option>
+            <option value="Technology">Technology</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Sports">Sports</option>
+        </select>
+
+        <textarea
+            name="description"
+            placeholder="Event description"
+            required
+        ></textarea>
+
+        <input
+            type="date"
+            name="event_date"
+            required
+        >
+
+        <input
+            type="text"
+            name="venue"
+            placeholder="Venue"
+            required
+        >
+
+        <input
+            type="number"
+            name="available_seats"
+            placeholder="Available seats"
+            min="0"
+            required
+        >
+
+        <button type="submit" class="primary-btn">
+            Add Event
+        </button>
+
+        <p id="adminMessage"></p>
+
+    </form>
+
+    <p class="admin-note">
+        Demo admin panel. Admin access is not password-protected in this version.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <a href="#" class="logo">Eventora<span>.</span></a>
+    <p>Made for campus life.</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
